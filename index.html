@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Printers - HP Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .top-bar {
+            background-color: #f5f5f5;
+            padding: 5px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .top-bar span {
+            margin: 0 10px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo img {
+            margin-right: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-grow: 1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+        }
+
+        .nav-links li a:hover {
+            color: #0078d4;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 5px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-bar button {
+            padding: 5px 10px;
+            background-color: #0078d4;
+            color: #fff;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .cart, .account {
+            margin-left: 15px;
+            position: relative;
+        }
+
+        .cart a, .account a {
+            font-size: 20px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        #cartCount {
+            background-color: #ff0000;
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .breadcrumb {
+            padding: 10px 20px;
+            font-size: 12px;
+            color: #666;
+            background-color: #fff;
+        }
+
+        .breadcrumb a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .promo-section {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+            background-color: #fff;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .promo-image img, .product-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .promo-content {
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .promo-content h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        .promo-content h1 span {
+            color: #ff0000;
+        }
+
+        .promo-content p {
+            font-size: 1.1em;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .promo-content button {
+            padding: 10px 20px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .promo-content button:hover {
+            background-color: #333;
+        }
+
+        .products-section {
+            padding: 20px;
+            background-color: #fff;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .products-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .product-card h3 {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .product-card p {
+            color: #0078d4;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .product-card button {
+            padding: 5px 10px;
+            background-color: #0078d4;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product-card button:hover {
+            background-color: #005bb5;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .cart-content {
+            background-color: #fff;
+            margin: 50px auto;
+            padding: 20px;
+            width: 300px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .cart-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cart-content li {
+            margin: 10px 0;
+        }
+
+        .cart-content button {
+            padding: 5px 10px;
+            background-color: #0078d4;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-content button:hover {
+            background-color: #005bb5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .search-bar {
+                width: 100%;
+                margin: 10px 0;
+            }
+            .promo-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .promo-image, .product-image {
+                margin: 10px 0;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <span>EXPERT SALES HELP: +1(866)417-4026</span> | 
+            <span>ORDER STATUS</span> | 
+            <span>CUSTOMER SERVICE</span> | 
+            <span>DISCOUNT PROGRAMS ▼</span> | 
+            <span>HP FINANCING</span>
+        </div>
+        <nav>
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/1200px-HP_logo_2012.svg.png" alt="HP Logo" width="50">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Laptops</a></li>
+                <li><a href="#">Desktops</a></li>
+                <li><a href="#">Printers</a></li>
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#">Subscriptions</a></li>
+                <li><a href="#">Business Solutions</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="What are you looking for?">
+                <button onclick="searchProducts()">🔍</button>
+            </div>
+            <div class="cart" onclick="showCart()">
+                <a href="#">🛒 <span id="cartCount">0</span></a>
+            </div>
+            <div class="account">
+                <a href="#">👤</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="breadcrumb">
+            <a href="#">HOME</a> / <a href="#">PRINTERS</a>
+        </div>
+        <section class="promo-section">
+            <div class="promo-image">
+                <img src="https://via.placeholder.com/400x300" alt="Promo Image" width="400">
+            </div>
+            <div class="promo-content">
+                <h1>HP Anniversary <span>Sale!</span></h1>
+                <p>Save up to 41% on select printers, free shipping storewide. Plus, earn triple HP Rewards.</p>
+                <p>Save $30 on select printers when you buy any PC.</p>
+                <button onclick="alert('Redirecting to shop...')">Shop</button>
+            </div>
+            <div class="product-image">
+                <img src="https://via.placeholder.com/200x300" alt="HP Printer" width="200">
+            </div>
+        </section>
+        <section class="products-section">
+            <h2>Featured Printers</h2>
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150x200" alt="Printer 1">
+                    <h3>HP DeskJet 2755e</h3>
+                    <p>$99.99</p>
+                    <button onclick="addToCart('HP DeskJet 2755e', 99.99)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150x200" alt="Printer 2">
+                    <h3>HP OfficeJet Pro 9015e</h3>
+                    <p>$199.99</p>
+                    <button onclick="addToCart('HP OfficeJet Pro 9015e', 199.99)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150x200" alt="Printer 3">
+                    <h3>HP LaserJet Pro MFP 4101fdw</h3>
+                    <p>$299.99</p>
+                    <button onclick="addToCart('HP LaserJet Pro MFP 4101fdw', 299.99)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <div id="cartModal" class="cart-modal">
+            <div class="cart-content">
+                <h2>Your Cart</h2>
+                <ul id="cartItems"></ul>
+                <p>Total: $<span id="cartTotal">0.00</span></p>
+                <button onclick="hideCart()">Close</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 HP Development Company, L.P. | Current Time: <span id="currentTime">10:50 PM IST, Wednesday, October 15, 2025</span></p>
+    </footer>
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function searchProducts() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                const productName = card.querySelector('h3').textContent.toLowerCase();
+                if (productName.includes(searchInput)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (searchInput === '') {
+                productCards.forEach(card => card.style.display = 'block');
+            }
+        }
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            total += price;
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('cartTotal').textContent = total.toFixed(2);
+            alert(`${productName} added to cart!`);
+        }
+
+        function showCart() {
+            const cartModal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+                cartItems.appendChild(li);
+            });
+            cartModal.style.display = 'block';
+        }
+
+        function hideCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.style.display = 'none';
+        }
+
+        function updateTime() {
+            const timeElement = document.getElementById('currentTime');
+            const now = new Date();
+            const options = { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                timeZone: 'Asia/Kolkata', 
+                hour12: true 
+            };
+            const timeString = now.toLocaleTimeString('en-US', options) + ', ' + now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            timeElement.textContent = timeString;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime(); // Initial call
+    </script>
+</body>
+</html>
